@@ -247,7 +247,7 @@
             
             const delBtn = document.createElement('button');
             delBtn.className = 'delete-icon-btn';
-            delBtn.innerHTML = '🗑️ 删除';
+            delBtn.innerHTML = '🗑️';
             delBtn.addEventListener('click', () => {
                 if (tempSegments.length <= 2) {
                     alert("至少保留2个选项，无法删除");
