@@ -1,5 +1,5 @@
 (function(){
-    const DEFAULT_SEGMENTS = ["🔥 写周报", "🎮 玩黑神话", "🍕 吃披萨", "🚲 骑车兜风", "📺 追剧", "💤 午休", "✈️ 周末旅行"];
+    const DEFAULT_SEGMENTS = ["🔥 写周报", "🎮 玩游戏", "🍥 吃火锅", "🚲 骑车兜风", "📺 追剧", "💤 睡觉", "✈️ 旅行"];
     
     let segments = [];
     let currentRotation = 0;
@@ -34,20 +34,30 @@
     function drawWheel() {
         if (!canvas || !ctx) return;
         const count = segments.length;
+        // 使用 canvas 实际像素尺寸
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w === 0 || h === 0) return;
+        
         if (count === 0) {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, w, h);
             ctx.fillStyle = "#ccc";
-            ctx.fillRect(0,0,canvas.width,canvas.height);
+            ctx.fillRect(0, 0, w, h);
             ctx.fillStyle = "#000";
-            ctx.font = "bold 20px sans-serif";
-            ctx.fillText("暂无选项", canvas.width/2-70, canvas.height/2);
+            ctx.font = "bold " + Math.max(16, Math.floor(w/15)) + "px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("暂无选项", w/2, h/2);
             return;
         }
+        
         const angleStep = (Math.PI * 2) / count;
-        const radius = canvas.width / 2;
-        const centerX = radius;
-        const centerY = radius;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const radius = Math.min(w, h) / 2;
+        const centerX = w / 2;
+        const centerY = h / 2;
+        
+        ctx.clearRect(0, 0, w, h);
+        
         for (let i = 0; i < count; i++) {
             const startAngle = i * angleStep + currentRotation * Math.PI / 180;
             const endAngle = (i + 1) * angleStep + currentRotation * Math.PI / 180;
@@ -59,30 +69,43 @@
             ctx.save();
             ctx.shadowBlur = 0;
             ctx.strokeStyle = '#FFFFFF';
-            ctx.lineWidth = 2.5;
+            ctx.lineWidth = Math.max(2, radius / 80);
             ctx.stroke();
             ctx.fillStyle = '#fff4e0';
-            ctx.font = `bold ${Math.max(12, Math.floor(radius / 8))}px "Segoe UI", "Poppins"`;
+            const fontSize = Math.max(11, Math.floor(radius / 9));
+            ctx.font = `bold ${fontSize}px "Segoe UI", "Poppins", sans-serif`;
             ctx.shadowColor = 'rgba(0,0,0,0)';
             const textAngle = startAngle + angleStep / 2;
             const textRadius = radius * 0.68;
             const x = centerX + Math.cos(textAngle) * textRadius;
             const y = centerY + Math.sin(textAngle) * textRadius;
             let text = segments[i];
-            if (text.length > 12) text = text.slice(0, 10) + '..';
+            // 根据半径动态调整文字截断长度
+            const maxChars = radius < 100 ? 6 : (radius < 150 ? 8 : 12);
+            if (text.length > maxChars) text = text.slice(0, maxChars - 2) + '..';
             ctx.fillStyle = '#fff4e0';
             ctx.shadowBlur = 2;
             ctx.shadowColor = "#00000080";
-            ctx.fillText(text, x - ctx.measureText(text).width/2, y + 6);
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(text, x, y);
             ctx.restore();
         }
+        
+        // 中心圆点
         ctx.beginPath();
-        ctx.arc(centerX, centerY, radius * 0.12, 0, 2 * Math.PI);
+        ctx.arc(centerX, centerY, radius * 0.1, 0, 2 * Math.PI);
         ctx.fillStyle = "#FFD966";
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(centerX, centerY, radius * 0.07, 0, 2 * Math.PI);
+        ctx.arc(centerX, centerY, radius * 0.06, 0, 2 * Math.PI);
         ctx.fillStyle = "#F4A261";
+        ctx.fill();
+        
+        // 添加小装饰
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius * 0.03, 0, 2 * Math.PI);
+        ctx.fillStyle = "#FFFFFF";
         ctx.fill();
     }
     
@@ -224,7 +247,7 @@
             
             const delBtn = document.createElement('button');
             delBtn.className = 'delete-icon-btn';
-            delBtn.innerHTML = '🗑️';
+            delBtn.innerHTML = '🗑️ 删除';
             delBtn.addEventListener('click', () => {
                 if (tempSegments.length <= 2) {
                     alert("至少保留2个选项，无法删除");
@@ -290,12 +313,16 @@
         document.body.style.overflow = '';
     }
     
+    // ========== 关键修复：确保 canvas 在任何设备上都保持正圆 ==========
     function setCanvasSize() {
-        const containerSize = Math.min(window.innerWidth - 60, 550);
-        canvas.width = containerSize;
-        canvas.height = containerSize;
-        canvas.style.width = `${containerSize}px`;
-        canvas.style.height = `${containerSize}px`;
+        // 获取父容器实际可用宽度
+        const wrapper = canvas.parentElement;
+        const maxSize = Math.min(wrapper.clientWidth - 20, 550);
+        // 关键：同时设置 canvas 的像素尺寸和 CSS 尺寸，且宽高相等
+        canvas.width = maxSize;
+        canvas.height = maxSize;
+        canvas.style.width = `${maxSize}px`;
+        canvas.style.height = `${maxSize}px`;
         drawWheel();
     }
     
@@ -305,7 +332,6 @@
             setDefaultSegments();
         }
         setCanvasSize();
-        drawWheel();
         updateResultMessage("🎲 纠结啥，转就完了！");
         
         document.getElementById('spinBtn').addEventListener('click', startSpin);
@@ -327,8 +353,15 @@
         });
     }
     
+    // 监听窗口大小变化，重新设置 canvas 尺寸
+    let resizeTimer;
     window.addEventListener('resize', () => {
-        setCanvasSize();
+        // 防抖处理
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            setCanvasSize();
+        }, 100);
     });
+    
     init();
 })();

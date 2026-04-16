@@ -174,9 +174,8 @@ canvas {
     background: #2c3e2f;
     border-radius: 50%;
     box-shadow: 0 20px 35px rgba(0,0,0,0.4), 0 0 0 12px #f7e05e, 0 0 0 18px #e0b13b;
-    max-width: 100%;
-    height: auto;
-    cursor: pointer;
+    display: block;
+    margin: 0 auto;
 }
 .pointer {
     position: absolute;
