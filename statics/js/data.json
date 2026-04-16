@@ -1,0 +1,29 @@
+{
+    "activeFunctions": [
+        {
+            "id": 1,
+            "name": "🕑 时·光选集",
+            "description": "翻转/倒序/上下颠倒文本，生成镜像有趣文字，整蛊朋友必备。",
+            "tag": "生活工具",
+            "pageUrl": "/clock/index.html",
+            "demoMessage": "🕑 时·光选集"
+        },
+        {
+            "id": 2,
+            "name": "🎲 决策小轮盘",
+            "description": "纠结吃啥/选啥？转动命运轮盘，随机决定今日运势。",
+            "tag": "生活决策",
+            "pageUrl": "/spinhub.html",
+            "demoMessage": "🎲 决策轮盘"
+        }
+    ],
+    "comingFunctions": [
+        {
+            "name": "⏳ 番茄闹钟轻禅定",
+            "description": "极简专注计时器，白噪音背景，提升工作效率。",
+            "tag": "即将解锁",
+            "pageUrl": null,
+            "demoMessage": "🍅 番茄工作法：25分钟专注 + 5分钟休息，效率翻倍。"
+        }
+    ]
+}

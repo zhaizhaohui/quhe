@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>时·光选集</title>
+    <link href="/statics/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/statics/css/googleapis.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f8fe 0%, #eef2f8 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding-top: 76px;  /* 为固定导航栏留出空间 */
+            padding-bottom: 3rem;
+        }
+
+        /* ----- 固定顶部导航栏 (左侧标题 + 右侧返回首页按钮) 无图标字体依赖 ----- */
+        .navbar-fixed-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 0 rgba(0, 0, 0, 0.05);
+            z-index: 1030;
+            padding: 0.8rem 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1320px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(125deg, #1f3a4b, #1f6392);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: #eef2fa;
+            color: #2c6280;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+        }
+
+        .btn-home-nav {
+            background: #0f2f42;
+            color: white;
+            border-radius: 40px;
+            padding: 0.45rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-home-nav:hover {
+            background: #1c5270;
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+
+        /* 响应式导航 */
+        @media (max-width: 576px) {
+            body {
+                padding-top: 70px;
+            }
+            .navbar-fixed-top {
+                padding: 0.6rem 1rem;
+            }
+            .logo-title {
+                font-size: 1.25rem;
+            }
+            .logo-sub {
+                font-size: 0.65rem;
+            }
+            .btn-home-nav {
+                padding: 0.35rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 卡片样式 - 纯卡片设计 (标题+图标, 简介, 点击按钮) */
+        .clock-card {
+            border: none;
+            border-radius: 2rem;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .clock-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -16px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+
+        /* 卡片头部: 标题 + 图标 (使用emoji / Unicode符号，完全无外部字体) */
+        .card-header-custom {
+            background: transparent;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.3rem 1.5rem 0.8rem 1.5rem;
+        }
+
+        .title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .title-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.05));
+        }
+
+        .title-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #1e2f3c;
+        }
+        /* 各个时钟静态风格 (模拟时钟样式，无需JS) */
+        .apple-demo {
+            background: #000000dd;
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 0.6rem 1rem;
+            text-align: center;
+            color: #f0f2f5;
+            font-family: 'Inter', monospace;
+            width: 100%;
+        }
+        .apple-demo .demo-time {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-weight: 550;
+            letter-spacing: 1px;
+        }
+        .apple-demo .demo-period {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .kindle-demo {
+            background: #f7f3e9;
+            border-radius: 32px;
+            padding: 0.6rem 1rem;
+            text-align: center;
+            border: 1px solid #e2d8ca;
+            box-shadow: inset 0 0 0 1px rgba(255,255,240,0.6);
+        }
+        .kindle-demo .demo-time {
+            font-family: 'Space Mono', monospace;
+            font-weight: 600;
+            font-size: clamp(1.2rem, 5vw, 1.7rem);
+            color: #3c362a;
+        }
+
+        .trendy-demo {
+            background: linear-gradient(115deg, #0f172f, #1a253f);
+            border-radius: 40px;
+            padding: 0.6rem 1rem;
+            text-align: center;
+        }
+        .trendy-demo .demo-time {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD966, #FFA559);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: clamp(1.2rem, 5vw, 1.7rem);
+        }
+
+        .flip-demo {
+            background: #242424;
+            border-radius: 32px;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        .flip-demo .demo-digits {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 5vw, 1.6rem);
+            background: #171717;
+            display: inline-block;
+            padding: 0.1rem 0.6rem;
+            border-radius: 18px;
+            color: #f5e2b0;
+            letter-spacing: 2px;
+        }
+
+        /* 简介区域 */
+        .card-description {
+            padding: 0.9rem 1.5rem 0.5rem 1.5rem;
+            flex: 1;
+        }
+        .desc-text {
+            font-size: 0.9rem;
+            line-height: 1.45;
+            color: #4a5b6e;
+            margin-bottom: 0.5rem;
+        }
+        .feature-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            background: #eef3fc;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            color: #1c6ea4;
+        }
+
+        /* 按钮区域 */
+        .card-btn-area {
+            padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+            margin-top: auto;
+        }
+        .btn-clock {
+            background: #0f2f42;
+            border: none;
+            padding: 0.65rem 1rem;
+            border-radius: 60px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+        }
+        .btn-clock:hover {
+            background: #1c5a7a;
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        /* 底部说明区 */
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6f8faa;
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 1.8rem;
+        }
+
+        /* 响应式卡片内边距 */
+        @media (max-width: 768px) {
+            .card-header-custom {
+                padding: 1rem 1.2rem 0.5rem 1.2rem;
+            }
+            .title-text {
+                font-size: 1.3rem;
+            }
+            .card-description {
+                padding: 0.5rem 1.2rem;
+            }
+            .card-btn-area {
+                padding: 0.5rem 1.2rem 1.2rem 1.2rem;
+            }
+        }
+
+        /* 移除所有可能的外部图标库残留 */
+        .no-icon-font {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 固定顶部导航：左侧 时·光选集，右侧 返回首页按钮 (无外部图标) -->
+    <div class="navbar-fixed-top">
+        <div class="nav-container">
+            <div class="logo-area">
+                <span class="logo-title">⌛ 时·光选集</span>
+                <span class="logo-sub">时钟灵感廊</span>
+            </div>
+            <a href="/" class="btn-home-nav" id="backHomeBtnNav">
+                <span>🏠</span> 返回首页
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 页面头部简介 (可保留轻量说明) -->
+        <div class="text-center mb-4 mb-md-5">
+            <div class="d-inline-block bg-white bg-opacity-50 rounded-pill px-3 py-1 shadow-sm">
+                <span class="me-1">⏰</span> 
+                <span class="small fw-semibold">卡片式时钟廊 · 点击按钮探索风格</span>
+            </div>
+        </div>
+        <div class="row g-4 g-lg-5">
+            <!-- 1. Apple 时钟卡片 -->
+            <div class="col-12 col-md-6 col-lg-6">
+                <div class="clock-card">
+                    <div class="card-header-custom">
+                        <div class="title-wrapper">
+                            <span class="title-icon">🍎</span>
+                            <span class="title-text">Apple 经典时钟</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p class="desc-text">简约纯粹的动态时钟美学，灵感源自iOS原生锁屏。大字体清晰易读，优雅显示时分与上午/下午，适配各种现代桌面。</p>
+                        <span class="feature-tag">◉ 极简主义</span>
+                        <span class="feature-tag ms-1">◉ 细腻质感</span>
+                    </div>
+                    <div class="card-btn-area">
+                        <a href="/clock/apple.html" class="btn-clock" target="_blank" id="appleBtn">
+                            <span>➡️</span> 探索 Apple 风格
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Kindle 时钟卡片 (墨水屏风格) -->
+            <div class="col-12 col-md-6 col-lg-6">
+                <div class="clock-card">
+                    <div class="card-header-custom">
+                        <div class="title-wrapper">
+                            <span class="title-icon">📖</span>
+                            <span class="title-text">Kindle 墨水屏时钟</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p class="desc-text">模拟电子墨水屏显示效果，柔和暖灰调。适合阅读爱好者与桌面摆件，彰显文艺质感，沉浸式时间感知。</p>
+                        <span class="feature-tag">◉ 仿纸纹理</span>
+                        <span class="feature-tag ms-1">◉ 低对比舒适</span>
+                    </div>
+                    <div class="card-btn-area">
+                        <a href="/clock/kindle.html" class="btn-clock" target="_blank" id="kindleBtn">
+                            <span>➡️</span> 探索 Kindle 风格
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 网红时钟 -->
+            <div class="col-12 col-md-6 col-lg-6">
+                <div class="clock-card">
+                    <div class="card-header-custom">
+                        <div class="title-wrapper">
+                            <span class="title-icon">✨</span>
+                            <span class="title-text">网红时钟</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p class="desc-text">这款网红时钟以独特的旋转圆盘设计脱颖而出，摒弃传统指针与数字表盘，采用“秒、分、时、午、号、月、年”七个同心圆层，随时间流转而优雅旋转。</p>
+                        <span class="feature-tag">◉ 旋转圆盘</span>
+                        <span class="feature-tag ms-1">◉ 层次丰富</span>
+                    </div>
+                    <div class="card-btn-area">
+                        <a href="/clock/celebrity.html" class="btn-clock" target="_blank" id="trendyBtn">
+                            <span>➡️</span> 探索 网红流光
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 翻页时钟 (复古机械感) -->
+            <div class="col-12 col-md-6 col-lg-6">
+                <div class="clock-card">
+                    <div class="card-header-custom">
+                        <div class="title-wrapper">
+                            <span class="title-icon">🔄</span>
+                            <span class="title-text">翻页复古时钟</span>
+                        </div>
+                    </div>
+                    <div class="card-description">
+                        <p class="desc-text">经典复古翻页效果，模拟老式机场/火车站翻牌钟。数字块状结构带来独特怀旧魅力，提升桌面格调。</p>
+                        <span class="feature-tag">◉ 拟物翻页</span>
+                        <span class="feature-tag ms-1">◉ 复古记忆</span>
+                    </div>
+                    <div class="card-btn-area">
+                        <a href="/clock/flips.html" class="btn-clock" target="_blank" id="flipBtn">
+                            <span>➡️</span> 探索 翻页时钟
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span>🖱️</span> 点击下方按钮，跳转至对应时钟风格的专属页面 
+        </div>
+    </div>
+</body>
+</html>

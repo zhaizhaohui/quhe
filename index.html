@@ -1,2 +1,93 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>网页时钟</title><style>body{font-family:sans-serif;background:linear-gradient(135deg,#f0f2f5,#d6d8da);display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;color:#444}.container{background-color:rgba(255,255,255,.85);padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.1);text-align:center;width:90%;max-width:600px}h1{font-size:2.2rem;color:#222;margin-bottom:30px;font-weight:500}.clock-link{display:inline-block;padding:12px 24px;margin:15px;background-color:#5cb85c;color:#fff;text-decoration:none;border-radius:10px;transition:background-color .3s ease,transform .3s ease,box-shadow .3s ease;font-size:1.1rem;box-shadow:0 5px 10px rgba(0,0,0,.15)}.clock-link:hover{background-color:#449d44;transform:translateY(-3px);box-shadow:0 8px 15px rgba(0,0,0,.2)}@media(max-width:600px){.container{padding:30px}h1{font-size:1.8rem}.clock-link{display:block;margin:15px auto;width:80%;font-size:1rem}}</style></head><body><div class="container"><h1>选择你喜欢的时钟格式</h1><a href="apple.html" class="clock-link">苹果时钟</a><a href="celebrity.html" class="clock-link">网红时钟</a><a href="flips.html" class="clock-link">翻转时钟</a><a href="kindle.html" class="clock-link">kindle时钟</a></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>趣盒 · 创意小功能集</title>
+    <link href="statics/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="statics/css/index.css">
+</head>
+<body>
 
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg sticky-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                ✨ 趣盒
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="#">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="navAllFunctions">全部功能</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="navLab">实验室</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="navAbout">关于</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero 区域 -->
+    <section class="hero-section py-5">
+        <div class="container py-4 text-center">
+            <h1 class="display-3 fw-bold gradient-text mb-3">玩点不一样的<br class="d-md-none">创意小功能</h1>
+            <p class="lead text-secondary mx-auto" style="max-width: 680px;">轻量、有趣、解压的网页工具集合，每个页面都藏着惊喜。</p>
+        </div>
+    </section>
+
+    <!-- 主要功能区域 -->
+    <div class="container mb-5" id="mainContent">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+            <div>
+                <h2 class="fw-bold mb-0">🧩 热门小功能</h2>
+                <div class="gradient-line mt-2"></div>
+            </div>
+            <small class="text-muted">🖱️ 点击卡片体验趣味交互</small>
+        </div>
+        <div class="row g-4" id="functionsGrid">
+            <!-- 卡片由 JS 动态渲染 -->
+        </div>
+
+        <!-- 实验室区域 -->
+        <div class="mt-5 pt-3" id="labSection">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="fs-2">🧪</span>
+                <h2 class="fw-bold mb-0">实验室 · 即将登场</h2>
+            </div>
+            <div class="gradient-line mb-4"></div>
+            <div class="row g-4" id="comingGrid"></div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer mt-5 pt-4 pb-3 border-top">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-4 text-center text-md-start">
+                    <span class="text-muted small">© 2025 趣味工坊 · 灵感制造机</span>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="social-icons">
+                        <a href="#" id="socialTwitter">🐦</a>
+                        <a href="#" id="socialGithub">🐙</a>
+                        <a href="#" id="socialMail">📧</a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <a href="#" id="footerAbout" class="text-decoration-none me-3 small">关于项目</a>
+                    <a href="#" id="footerFeedback" class="text-decoration-none small">反馈建议</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Toast 提示 -->
+    <div id="customToast" class="custom-toast" style="display: none;">
+        <div class="custom-toast-content">
+            <span id="toastMessage">✨ 趣味提示</span>
+        </div>
+    </div>
+    <script src="statics/js/bootstrap.bundle.min.js"></script>
+    <script src="statics/js/index.js"></script>
+</body>
+</html>
